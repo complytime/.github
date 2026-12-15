@@ -26,3 +26,32 @@ rulesets:
           require_code_owner_review: true
           require_last_push_approval: true
           required_review_thread_resolution: false
+
+      # Repo-specific contexts must not be imposed on other code repos.
+      # Bind each context to its observed GitHub App, not an installation.
+      - type: required_status_checks
+        parameters:
+          strict_required_status_checks_policy: true
+          required_status_checks:
+            # GitHub Actions (app ID 15368).
+            - context: api-compatibility
+              integration_id: 15368
+            - context: unit-test
+              integration_id: 15368
+            # Packit (app ID 29076): RPM smoke and real filesystem tests.
+            - context: "testing-farm:centos-stream-10-x86_64:rpm-smoke"
+              integration_id: 29076
+            - context: "testing-farm:centos-stream-9-x86_64:rpm-smoke"
+              integration_id: 29076
+            - context: "testing-farm:fedora-44-x86_64:rpm-smoke"
+              integration_id: 29076
+            - context: "testing-farm:fedora-45-x86_64:rpm-smoke"
+              integration_id: 29076
+            - context: "testing-farm:fedora-rawhide-x86_64:rpm-smoke"
+              integration_id: 29076
+            - context: "testing-farm:fedora-44-x86_64:filesystem"
+              integration_id: 29076
+            - context: "testing-farm:fedora-45-x86_64:filesystem"
+              integration_id: 29076
+            - context: "testing-farm:fedora-rawhide-x86_64:filesystem"
+              integration_id: 29076
