@@ -138,6 +138,34 @@ that differ from its suborg defaults.
 See `safe-settings/repos/complyctl.yml` for an example (complyctl requires
 2 approvers instead of the org default of 1).
 
+### Required CI checks for complyctl
+
+`safe-settings/repos/complyctl.yml` also requires successful, up-to-date
+checks on complyctl's default branch:
+
+- GitHub Actions: `api-compatibility` and `unit-test`.
+- Packit RPM smoke tests: Fedora 44, 45, and rawhide, plus CentOS Stream
+  9 and 10, all on x86_64.
+- Packit filesystem tests: Fedora 44, 45, and rawhide on x86_64.
+
+The configuration names each context explicitly and binds it to the
+reporting GitHub App: GitHub Actions (`15368`) or Packit (`29076`).
+These names and IDs were verified against successful check runs on
+<https://github.com/complytime/complyctl/pull/1016>. RPM builds are
+prerequisites for the smoke tests, not additional required contexts.
+Other repositories retain their existing policies.
+
+When retiring a distribution or changing Packit job identifiers, update
+this repo-specific list alongside complyctl's `.packit.yaml`. A required
+context that stops reporting can block merges.
+
+Use the scoped dry-run and apply procedure below with `repos=complyctl`.
+After application, verify the effective default-branch rules include
+the expected contexts and that a failing required check prevents merging.
+Local validation alone does not certify live enforcement. Normal scheduled
+syncs also reconcile merged configuration; do not merge before the required
+check names and intended rollout have been reviewed.
+
 ## Override Validator Policies
 
 Override validators in `safe-settings/deployment-settings.yml` enforce
