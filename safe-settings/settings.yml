@@ -8,7 +8,7 @@
 #
 # Excluded from safe-settings management:
 #   complyscribe:  archived
-#   complytime-collector-components: retired
+#   complytime-collector-components: archived
 
 repository:
   # Allow auto-merge on pull requests when all requirements are met.

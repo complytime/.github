@@ -417,6 +417,6 @@ The following repos are excluded from safe-settings management
 - `.github` — the admin repo (avoids circular dependency). Its
   ruleset ("verify") is managed manually via the GitHub UI.
 - `complyscribe` — archived.
-- `complytime-collector-components` — retired; excluded in preparation
-  for archival. Its peribolos inventory and team permissions remain unchanged.
+- `complytime-collector-components` — archived. Its peribolos inventory
+  and team permissions remain unchanged.
 
