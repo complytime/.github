@@ -19,7 +19,6 @@ restrictedRepos:
     - community
     - complypack
     - complytime
-    - complytime-collector-components
     - complytime-demos
     - complytime-policies
     - complytime-providers

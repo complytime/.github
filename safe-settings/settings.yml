@@ -8,6 +8,7 @@
 #
 # Excluded from safe-settings management:
 #   complyscribe:  archived
+#   complytime-collector-components: retired
 
 repository:
   # Allow auto-merge on pull requests when all requirements are met.
@@ -62,7 +63,6 @@ rulesets:
           - complyapi
           - complyctl
           - complypack
-          - complytime-collector-components
           - complytime-policies
           - complytime-providers
           - homebrew-tap
@@ -162,7 +162,6 @@ rulesets:
         include:
           - complyctl
           - complypack
-          - complytime-collector-components
           - complytime-policies
           - complytime-providers
           - homebrew-tap
