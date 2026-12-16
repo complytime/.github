@@ -7,13 +7,12 @@
 # Only override settings here if code repos need different values
 # than the org-wide defaults.
 #
-# Excluded: complyscribe (archived)
+# Excluded: complyscribe (archived), complytime-collector-components (retired)
 
 suborgrepos:
   - complyapi
   - complyctl
   - complypack
-  - complytime-collector-components
   - complytime-policies
   - complytime-providers
   - homebrew-tap
